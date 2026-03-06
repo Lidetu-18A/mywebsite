@@ -1,0 +1,76 @@
+<link rel="stylesheet" href="style.css">
+<nav>
+<a href="dashboard.html">Home</a> |
+<a href="profile.html">Profile</a> |
+<a href="tasks.html">Tasks</a> |
+<a href="wallet.html">Wallet</a> |
+<a href="login.html">Logout</a>
+</nav>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+</head>
+
+<body>
+
+<h1>Welcome to Your Platform</h1>
+
+<p>You have successfully logged in.</p>
+
+<button onclick="logout()">Logout</button>
+
+<script>
+function logout(){
+    window.location="login.html"
+}
+</script>
+
+</body>
+</html>
+<h2>Your Balance: $<span id="balance"></span></h2>
+<script>
+
+let balance=localStorage.getItem("balance");
+
+if(balance==null){
+balance=0;
+}
+
+document.getElementById("balance").innerHTML=balance;
+
+</script> 
+<a href="admin.html">Admin Panel</a>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+<h1>Welcome to Your Platform</h1>
+
+<nav>
+<a href="dashboard.html">Home</a> |
+<a href="admin.html">Admin Panel</a> |
+<a href="login.html">Logout</a>
+</nav>
+
+<h2>Your Balance: $<span id="balance"></span></h2>
+
+</div>
+
+<script>
+// Load balance from browser storage
+let balance = localStorage.getItem("balance");
+if(balance == null){
+    balance = 0;
+}
+document.getElementById("balance").innerHTML = balance;
+</script>
+
+</body>
+</html>
